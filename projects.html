@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Open-source cybersecurity projects by Faizan Ahmed: LogSentinel (SOC Log Analyzer), PasswordGuardian (C++17), file-hash-checker, and Secure Password Vault.">
+  <meta name="description" content="Open-source cybersecurity projects by Faizan Ahmed: Stoolie (repo privacy scanner), LogSentinel (SOC Log Analyzer), ShiftSentinel (shift handover reports), PasswordGuardian (C++17), file-hash-checker, and Secure Password Vault.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0a0e17">
   <link rel="canonical" href="https://faizi-cybsec.github.io/projects.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Faizan Ahmed">
-  <meta property="og:description" content="Open-source cybersecurity tools: LogSentinel, PasswordGuardian, file-hash-checker, and Secure Password Vault.">
+  <meta property="og:description" content="Open-source cybersecurity tools: Stoolie, LogSentinel, ShiftSentinel, PasswordGuardian, file-hash-checker, and Secure Password Vault.">
   <meta property="og:url" content="https://faizi-cybsec.github.io/projects.html">
   <title>Projects | Faizan Ahmed</title>
   <link rel="stylesheet" href="css/style.css">
@@ -38,7 +38,7 @@
         <div class="prompt-line">faizan@soc:~$ ls -la ~/github/projects</div>
         <h1 class="page-title">Projects &amp; Security Tools</h1>
         <p class="page-subtitle">
-          Open-source cybersecurity tools spanning SOC threat detection, C++ credential security, digital forensics, and offline mobile vaults.
+          Open-source cybersecurity tools spanning SOC threat detection, repo privacy, C++ credential security, digital forensics, and offline mobile vaults.
         </p>
       </div>
     </section>
@@ -46,7 +46,7 @@
     <section class="section">
       <div class="container">
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All Projects (4)</button>
+          <button class="filter-btn active" data-filter="all">All Projects (6)</button>
           <button class="filter-btn" data-filter="soc">SOC &amp; Detection</button>
           <button class="filter-btn" data-filter="python">Python</button>
           <button class="filter-btn" data-filter="cpp">C++17</button>
@@ -96,16 +96,59 @@
 
           <article class="card" data-category="soc python">
             <div class="badge-row">
+              <span class="badge badge-emerald">New</span>
+              <span class="badge">Python 3.10+</span>
+              <span class="badge">Zero Dependencies</span>
+            </div>
+            <h3>Stoolie — Repo Privacy Scanner</h3>
+            <p>
+              Zero-dependency Python scanner that reads a code repository the way a privacy auditor would: PII in code (Luhn-checked card numbers, CNICs, emails), tracker and analytics signatures, third-party data flows, and PII leaking into logs — scored as a Privacy Grade from A to F.
+            </p>
+            <ul class="clean-list">
+              <li>33 detection rules with a built-in <code>stoolie explain</code> command</li>
+              <li>Terminal, HTML, JSON, Markdown &amp; SARIF reports, with baseline &amp; diff modes for CI</li>
+              <li>GitHub Action &amp; pre-commit hook; 297 tests, ruff + mypy clean</li>
+            </ul>
+            <div class="btn-group" style="margin-top:16px;">
+              <a href="https://github.com/faizi-cybsec/Stoolie" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source</a>
+              <a href="https://github.com/faizi-cybsec/Stoolie/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="btn btn-outline">v1.1.0 Release</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="soc python">
+            <div class="badge-row">
+              <span class="badge">Python</span>
+              <span class="badge badge-emerald">Shift Handover</span>
+              <span class="badge">Zero Dependencies</span>
+            </div>
+            <h3>ShiftSentinel — SOC Shift Handover Reports</h3>
+            <p>
+              Turns one shift's alerts into a handover report the next analyst can actually use. Ingests LogSentinel JSON plus generic CSV/JSON alerts, groups alerts into incidents, and carries a watchlist forward to the next shift.
+            </p>
+            <ul class="clean-list">
+              <li>52 sample alerts grouped into 11 incidents with severity breakdowns</li>
+              <li>Styled HTML, Markdown &amp; JSON reports with a sign-off block</li>
+              <li>Pairs with LogSentinel; 13 unit tests &amp; GitHub Actions CI</li>
+            </ul>
+            <div class="btn-group" style="margin-top:16px;">
+              <a href="https://github.com/faizi-cybsec/ShiftSentinel" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Source</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="soc python">
+            <div class="badge-row">
               <span class="badge">Python</span>
               <span class="badge badge-amber">Digital Forensics</span>
+              <span class="badge">v2.1.0</span>
             </div>
             <h3>file-hash-checker</h3>
             <p>
-              Python-based cybersecurity utility that computes MD5, SHA-1, and SHA-256 cryptographic hashes to verify file integrity and support digital forensics and malware analysis workflows.
+              File integrity monitoring in Python: six hash algorithms (MD5, SHA-1, SHA-256, SHA-512, SHA3-256, BLAKE2b), baseline tamper detection with optional HMAC signing, and offline IOC blocklist checks.
             </p>
             <ul class="clean-list">
-              <li>Multi-algorithm digest generation (MD5, SHA-1, SHA-256)</li>
-              <li>Fast integrity verification against known-good or IOC hashes</li>
+              <li>Baseline &amp; check mode reports MODIFIED / MISSING / NEW files</li>
+              <li>HMAC-signed baselines (v2.1.0), so a tampered manifest fails verification</li>
+              <li>pytest suite &amp; GitHub Actions CI on Linux, Windows and macOS</li>
             </ul>
             <div class="btn-group" style="margin-top:16px;">
               <a href="https://github.com/faizi-cybsec/file-hash-checker" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Source</a>
@@ -144,6 +187,7 @@
         <a href="https://www.linkedin.com/in/faizi-cybsec/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.youtube.com/@Faizi.CybSec" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://x.com/faizicybsec" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://scholar.google.com/citations?user=Z_TLBNQAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
         <a href="mailto:work.fayzan@gmail.com">Email</a>
       </div>
     </div>
